@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precios Johnson Acero</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Johnson">
+<meta name="theme-color" content="#0b5fff">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Buscador de precios de piletas, bachas, mesadas de acero inoxidable y accesorios de una lista de proveedor. Se escribe el modelo (por ejemplo z 52, c28, ln) y muestra al instante el precio de venta; tocando un resultado se copia el precio. Lista de precios, cotizador rápido de bachas.">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mu:#667085;--ac:#0b5fff;--bd:#dfe3ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151b;--card:#1b2029;--tx:#eef1f6;--mu:#98a2b3;--ac:#5b92ff;--bd:#2c3340}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0}.s{color:var(--mu);font-size:13px;margin:0 0 12px}
+.bar{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}
+input{flex:1;font-size:18px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);min-width:0}
+button{border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:20px;padding:0 16px;cursor:pointer}
+button.on{background:#d92d20;animation:p 1s infinite}@keyframes p{50%{opacity:.6}}
+.st{color:var(--mu);font-size:13px;min-height:18px;margin:4px 2px}
+.r{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+.n{font-weight:600}.c{color:var(--mu);font-size:12px}.l{color:var(--mu);font-size:12px;text-align:right}
+.p{font-size:20px;font-weight:700;text-align:right;white-space:nowrap}
+</style></head><body><main>
+<h1>Precios Johnson Acero</h1>
+<p class="s">Precios de venta · lista 03/26, vigente al 26/10/2026.</p>
+<div class="bar"><input id="q" type="search" placeholder="Ej: e 37, c 28 cr, z 52, ln" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="mic" title="Buscar por voz">🎤</button></div>
+<div class="st" id="st">Escribí el modelo (z, zz 52, c28, ln…). Por voz: tocá 🎤 o el micrófono del teclado.</div><div id="out"></div>
+<script>
+const D=`#Pileta simple 304
+Signature Enkel SE 75|873000
+Signature Enkel SE 75 GB Gun Black|1405000
+Signature Enkel SE 75 Rose Gold|1507000
+Signature Enkel SE 55|674000
+Signature Enkel SE 55 GB Gun Black|1055000
+Signature Enkel SE 55 Rose Gold|1153000
+Signature Enkel SE 45|558000
+Signature Enkel SE 45 Gun Black|848000
+Signature Enkel SE 45 Rose Gold|923000
+Signature Aura 38 RG|996000
+Signature Axis 55 B|1084000
+Luxor SI85 A|354000
+Luxor SI85 STA|354000
+Luxor Compact SI71 A|325000
+Luxor Compact SI71 STA|325000
+Luxor Mini SI55 A|257000
+Quadra Max Q71 A|417000
+Quadra Mini Q55 A|335000
+Curve SI77 A|304000
+E 28|89000
+E 28 CR|109000
+E 37|101000
+E 37 CR|124000
+E 37/18|114000
+E 37/18 CR|146000
+E 44|116000
+E 44 CR|150000
+E 44/18|136000
+E 44/18 CR|176000
+E 50/18|156000
+E 50/18 CR|182000
+E 54|221000
+E 60|248000
+E 60 CR|289000
+E 60 T|214000
+E 60 T CR|245000
+E 60 A|340000
+G 50|234000
+O 37 A|161000
+O 37 AT|133000
+ON 30 A|117000
+Quadra Q 37|188000
+Quadra Q 37 CR|218000
+Quadra Q 40|189000
+Quadra Q 40 CR|219000
+T 34|83000
+T 34/18|100000
+Z 52|110000
+Z 52 CR|134000
+Z 52/18|126000
+Z 52/18 CR|150000
+ZN 52/18 A|196000
+ZN 52/18 A CR|231000
+LN 50 lavadero|199000
+LN 50 A lavadero|228000
+#Pileta doble 304
+Quadra Q 084 A|582000
+Quadra Q 085 A|558000
+Quadra Q 76|411000
+Quadra Q 76 CR|460000
+Quadra Q 76 A|454000
+C 28|182000
+C 28/18|197000
+C 28 CR|214000
+C 28/18 CR|227000
+C 37|199000
+C 37 CR|227000
+C 37/18|227000
+C 37/18 CR|255000
+R 37|184000
+R 37 CR|212000
+R 37/18|215000
+R 37/18 CR|238000
+R 63|190000
+R 63 CR|218000
+R 63/18|244000
+R 63/18 CR|278000
+R 63/18 F|258000
+R 63/18 F CR|296000
+X 28 esquinera|408000
+AXA D78 A|579000
+#Pileta vanitory 304
+BA 340L|116000
+O 250L|74000
+O 300L|95000
+O 340L|110000
+OV 330L|79000
+OV 370L|98000
+OV 440L|110000
+Danna|141000
+Danna STA|141000
+#Pileta acero 430
+EE 28|54000
+EE 37|59000
+EE 37/18|66000
+TT 34|52000
+ZZ 52|65000
+ZZ 52 B|55000
+ZZ 52/18|75000
+CC 28 doble|122000
+CC 28 B doble|116000
+CC 28/18 doble|133000
+CC 37 doble|133000
+RR 37 doble|126000
+RR 63 doble|129000
+#Mesada lisa 430
+Mesada 40 lisa 430|106000
+Mesada 60 lisa 430|125000
+Mesada 80 lisa 430|142000
+Mesada 100 lisa 430|160000
+Mesada 120 lisa 430|176000
+Mesada 140 lisa 430|193000
+Mesada 160 lisa 430|209000
+Mesada 180 lisa 430|239000
+Mesada 200 lisa 430|258000
+#Mesada lisa 304
+Mesada 40 lisa 304|134000
+Mesada 60 lisa 304|168000
+Mesada 80 lisa 304|202000
+Mesada 100 lisa 304|235000
+Mesada 120 lisa 304|250000
+Mesada 140 lisa 304|281000
+Mesada 160 lisa 304|312000
+Mesada 180 lisa 304|370000
+Mesada 200 lisa 304|403000
+#Mesada con pileta 430
+Mesada 120 con ZZ52 430|272000
+Mesada 140 con ZZ52 430|290000
+Mesada 160 con ZZ52 430|308000
+Mesada 180 con ZZ52 430|338000
+Mesada 120 con CC28 430|345000
+Mesada 140 con CC37 430|369000
+Mesada 160 con CC37 430|388000
+Mesada 180 con CC37 430|420000
+Mesada 200 con CC37 430|440000
+#Mesada con pileta 304
+Mesada 120 con Z52 304|398000
+Mesada 140 con Z52 304|431000
+Mesada 160 con Z52 304|467000
+Mesada 180 con Z52 304|524000
+Mesada 60 con LN50 304|389000
+Mesada 80 con LN50 304|427000
+Mesada 120 con C28 304|477000
+Mesada 140 con C37 304|548000
+Mesada 160 con C37 304|577000
+Mesada 180 con C37 304|639000
+Mesada 200 con C37 304|674000
+#Accesorio
+Grifería cocina Glow Gold + Black COGLOWGOB|367000
+Grifería cocina Glow Black COGLOWB|353000
+Grifería cocina Glow Steel COGLOWS|346000
+Canasto E37 acero inox CAAC E37|101000
+Bandeja rejilla E44 BARE E44|82000
+Escurreplatos E3 ESAC E3|70000
+Escurreplatos E4 ESAC E4|69000
+Escurreplatos Q40|105000
+Escurreplatos Q37|104000
+Escurreplatos Q71|109000
+Escurreplatos Curve|80000
+Tabla de picar O37 madera|71000
+Tabla de picar madera 34|70000
+Tabla de picar madera 37|73000
+Tabla de picar Quadra Q40 madera|71000
+Tabla de picar Q37 madera|44000
+Tabla de picar Luxor madera|70000
+Tabla de picar Luxor Compact madera|46000
+Tabla de picar Luxor Mini madera|40000
+Tabla de picar Luxor Quadra vidrio templado|98000
+Tabla de picar Quadra Mini Q55A vidrio|84000
+Tabla de picar Curve CS|255000
+Tabla de picar Curve vidrio templado|145000
+Tabla Q71 Montelli blanco|181000
+Sopapa común SOCO|9000
+Sopapa americana SOAM|13000
+Sopapa cestillo suelta SOCESU|15000
+Sopapa cestillo con antirrebalse SOCESUCR|21000
+Sopapa cuadrada c/antirrebalse SOCECCR|34000
+Sopapa cuadrada SOCEC|23000
+Sopapa cestillo premium con rebalse SOCEPCR|22000
+Sopapa cestillo premium SOCEP|18000
+Pileta accesoria Luxor ABS|121000
+Pileta accesoria Luxor ABS negro|126000
+Pileta accesoria Quadra Max Q71 ABS blanco|84000
+Pileta accesoria Quadra Max Q71 ABS negro|95000
+Canasto secaplatos Luxor|108000
+Canasto secaplatos Luxor Mini|92000
+Dosificador cubo|58000
+Dosificador|36000
+Dosificador black|45000
+Dosificador cabezal redondo rose gold|45000
+Dosificador cabezal redondo stainless steel|45000
+Cubre cestillo|7000
+Kit grampas piletas de abajo|9000
+Rejilla enrollable 32x42|46000
+Rejilla enrollable 32x46|49000
+Aro p/E37 granito|46000
+Aro p/Z52 granito|46000
+Grampa c/tornillo aro aluminio|4000
+Refuerzo grifería Luxor Mini/SI71/SI85|41000
+Refuerzo grifería Q71 Max|37000
+Refuerzo grifería Q84|93000
+Refuerzo grifería Q85|53000
+Refuerzo grifería X28|61000
+#Adicional mesada
+Corte de mocheta atrás|132000
+Corte en ochava adelante|94000
+Falsa escuadra|76000
+Fregadero de 32x37 cm|76000
+Ménsula 45 mesada acero|17000
+Respaldo o pestaña lateral el metro lineal|139000
+Tapita de cierre|76000
+Trasforo para anafe o pileta|57000
+Kit bajo lavadero acero 60 RPT blanco liso|1023000
+Adicional tapa de cierre x 10 alto|19000
+Adicional tapa de cierre x 5 alto|18000
+`;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\/ ]/g,' ').replace(/\s+/g,' ').trim();
+const glue=s=>s.replace(/\b([a-z]{1,3})\s+(\d)/g,'$1$2');
+let cat='';const items=[];
+D.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){cat=l.slice(1);return}const k=l.lastIndexOf('|'),n=l.slice(0,k),p=+l.slice(k+1);if(!n||!p)return;const nn=glue(norm(n)),h=glue(norm(cat))+' '+nn;items.push({c:cat,n,p,h,hc:h.replace(/ /g,''),nc:nn.replace(/ /g,'')})});
+const U={uno:1,un:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200};
+const W={bacha:'',bachas:'',de:'',la:'',el:'',acero:'',inox:'',piletas:'pileta',mesadas:'mesada',sopapas:'sopapa',zeta:'z',ce:'c',erre:'r',te:'t',equis:'x',ele:'l',ene:'n',zz:'zz'};
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function query(s){const t=norm(s).split(' '),o=[];for(let i=0;i<t.length;i++){const w=t[i];if(!w)continue;if(has(U,w)){let v=U[w];if(v>=30&&v<100&&t[i+1]=='y'&&has(U,t[i+2])&&U[t[i+2]]<10){v+=U[t[i+2]];i+=2}o.push(String(v))}else if(has(W,w)){if(W[w])o.push(W[w])}else o.push(w)}
+ return glue(o.join(' ')).split(' ').filter(Boolean)}
+const fin=p=>p,f=n=>'$ '+n.toLocaleString('es-AR');
+const q=document.getElementById('q'),out=document.getElementById('out'),st=document.getElementById('st');
+let last=null;
+function go(){const v=q.value;if(v===last)return;last=v;const t=query(v);out.innerHTML='';
+if(!t.length){st.textContent='Escribí el modelo (z, zz 52, c28, ln…).';return}
+const r=items.filter(i=>t.every(w=>i.h.includes(w)||i.hc.includes(w)));
+const a=t[0];r.sort((x,y)=>(y.nc.startsWith(a)-x.nc.startsWith(a)));
+st.textContent=r.length?r.length+' resultado'+(r.length>1?'s':'')+(r.length>40?' (mostrando 40, afiná la búsqueda)':'')+' · tocá uno para copiar el precio':'Sin resultados para "'+v+'"';
+const fr=document.createDocumentFragment();
+r.slice(0,40).forEach(i=>{const d=document.createElement('div');d.className='r';
+d.innerHTML='<div><div class="n"></div><div class="c"></div></div><div><div class="p"></div></div>';
+d.querySelector('.n').textContent=i.n;d.querySelector('.c').textContent=i.c;
+d.querySelector('.p').textContent=f(fin(i.p));
+d.onclick=()=>{try{navigator.clipboard.writeText(String(fin(i.p))).then(()=>{st.textContent='Copiado: '+f(fin(i.p))},()=>{})}catch(e){}};
+fr.appendChild(d)});out.appendChild(fr)}
+['input','keyup','change','search','compositionend'].forEach(e=>q.addEventListener(e,go));
+setInterval(go,400);
+const mic=document.getElementById('mic'),tip='Tocá el micrófono del teclado (dictado) y hablá.';
+let SR=null;try{SR=window.SpeechRecognition||window.webkitSpeechRecognition}catch(e){}
+let rec=null;try{if(SR){rec=new SR();rec.lang='es-AR';rec.interimResults=false}}catch(e){rec=null}
+if(!rec){mic.onclick=()=>{q.focus();st.textContent=tip}}else{let on=false;
+mic.onclick=()=>{if(on){try{rec.stop()}catch(e){}return}try{rec.start()}catch(e){q.focus();st.textContent=tip}};
+rec.onstart=()=>{on=true;mic.classList.add('on');st.textContent='Escuchando…'};
+rec.onend=()=>{on=false;mic.classList.remove('on')};
+rec.onerror=()=>{q.focus();st.textContent='Este lugar no permite el micrófono directo. '+tip};
+rec.onresult=e=>{q.value=e.results[0][0].transcript.replace(/[.,]/g,'');go()}}
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}
+</script></main></body></html>
